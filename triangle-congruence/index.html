@@ -1,1 +1,640 @@
-Placeholder - will be replaced by the uploaded lesson file.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Triangle Congruence — Which Pieces Are Enough?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      * { box-sizing: border-box; }
+
+      :root{
+        --bg:#f4f6f9;
+        --surface:#ffffff;
+        --surface-2:#e9eef5;
+        --ink:#14263f;
+        --ink-soft:#42536b;
+        --muted:#68788f;
+        --line:#d3dce8;
+        --navy:#14315c;
+        --navy-deep:#0d2342;
+        --amber:#d97706;
+        --amber-soft:#fdf0dd;
+        --blue:#2563eb;
+        --blue-soft:#e3ecfd;
+        --ok:#15803d;
+        --ok-soft:#e2f4e8;
+        --bad:#b91c1c;
+        --bad-soft:#fbe7e7;
+        --grid:#dde5ef;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0e141f;
+          --surface:#17222f;
+          --surface-2:#1e2c3d;
+          --ink:#e9eef5;
+          --ink-soft:#b9c6d8;
+          --muted:#8b9bb2;
+          --line:#2c3d52;
+          --navy:#7ea6e0;
+          --navy-deep:#0a1626;
+          --amber:#f0a13c;
+          --amber-soft:#3a2c14;
+          --blue:#6ea0ff;
+          --blue-soft:#1d2c47;
+          --ok:#4ade80;
+          --ok-soft:#14301f;
+          --bad:#f87171;
+          --bad-soft:#3a1d1d;
+          --grid:#22334a;
+          color-scheme: dark;
+        }
+      }
+
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font:17px/1.55 "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{ max-width:880px; margin:0 auto; padding:0 18px 56px; }
+
+      /* ---------- Header ---------- */
+      header.hero{
+        background:var(--navy-deep);
+        color:#eef3fa;
+        margin:0 -18px;
+        padding:34px 22px 30px;
+        position:relative;
+        overflow:hidden;
+      }
+      header.hero::after{
+        content:"";
+        position:absolute; inset:0;
+        background-image:
+          linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+        background-size:34px 34px;
+        pointer-events:none;
+      }
+      .hero-inner{ position:relative; z-index:1; max-width:836px; margin:0 auto; display:flex; gap:26px; align-items:center; }
+      .hero-text{ flex:1 1 auto; min-width:0; }
+      .hero-kicker{
+        font-family:"IBM Plex Mono", ui-monospace, monospace;
+        font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+        color:#f0a13c; margin:0 0 10px; font-weight:600;
+      }
+      h1{ font-size:clamp(28px, 5.4vw, 42px); line-height:1.08; margin:0 0 12px; font-weight:800; letter-spacing:-.01em; }
+      .hero-sub{ margin:0; font-size:clamp(15.5px,2.6vw,18px); color:#c3d2e6; max-width:34em; }
+      .hero-art{ flex:0 0 auto; }
+      @media (max-width:640px){ .hero-art{ display:none; } }
+
+      /* ---------- Sections ---------- */
+      section{ margin-top:38px; }
+      .sec-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; }
+      .sec-num{
+        font-family:"IBM Plex Mono", ui-monospace, monospace;
+        font-weight:600; font-size:13px; color:var(--amber);
+        border:1.5px solid var(--amber); border-radius:999px;
+        padding:2px 9px; white-space:nowrap;
+      }
+      h2{ font-size:clamp(21px,3.6vw,27px); margin:0; font-weight:800; letter-spacing:-.01em; }
+      .sec-lede{ color:var(--ink-soft); margin:4px 0 16px; max-width:44em; }
+      .sec-lede b{ color:var(--ink); }
+
+      .card{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:10px;
+        padding:18px;
+      }
+      .card + .card{ margin-top:14px; }
+
+      svg.stage{ width:100%; height:auto; display:block; touch-action:none; }
+      .hint{ font-size:14px; color:var(--muted); margin:10px 0 0; }
+
+      /* ---------- Buttons ---------- */
+      .btn{
+        font:inherit; font-weight:600; cursor:pointer;
+        border-radius:8px; border:1.5px solid var(--line);
+        background:var(--surface); color:var(--ink);
+        padding:9px 16px; min-height:44px;
+      }
+      .btn:hover{ border-color:var(--navy); }
+      .btn.primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn.primary{ color:#0d2342; background:var(--amber); border-color:var(--amber); } }
+      .btn:active{ transform:translateY(1px); }
+      .btn:focus-visible, .opt:focus-visible, .tab:focus-visible, input[type=range]:focus-visible{ outline:3px solid var(--amber); outline-offset:2px; }
+
+      /* ---------- Match lab ---------- */
+      .lab-grid{ display:grid; grid-template-columns:1fr 250px; gap:18px; align-items:start; }
+      @media (max-width:680px){ .lab-grid{ grid-template-columns:1fr; } }
+      .readout{ background:var(--surface-2); border-radius:8px; padding:14px 16px; }
+      .readout h3{ margin:0 0 8px; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-family:"IBM Plex Mono", ui-monospace, monospace; font-weight:600; }
+      .meas{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:14.5px; }
+      .meas table{ width:100%; border-collapse:collapse; }
+      .meas td, .meas th{ padding:4px 2px; text-align:left; font-weight:500; }
+      .meas th{ color:var(--muted); font-weight:600; font-size:12.5px; }
+      .match-dot{ display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--bad); vertical-align:middle; }
+      .match-dot.yes{ background:var(--ok); }
+      .verdict{
+        margin-top:12px; font-weight:700; font-size:16.5px; line-height:1.35;
+        padding:10px 12px; border-radius:8px; background:var(--bad-soft); color:var(--bad);
+      }
+      .verdict.yes{ background:var(--ok-soft); color:var(--ok); }
+      .lab-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+
+      /* ---------- Postulate explorer ---------- */
+      .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+      .tab{
+        font:inherit; font-weight:700; cursor:pointer; min-height:44px;
+        padding:9px 18px; border-radius:999px;
+        border:1.5px solid var(--line); background:var(--surface); color:var(--ink-soft);
+      }
+      .tab[aria-selected="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+      @media (prefers-color-scheme: dark){ .tab[aria-selected="true"]{ background:var(--amber); border-color:var(--amber); color:#0d2342; } }
+      .tab.bad-tab[aria-selected="true"]{ background:var(--bad); border-color:var(--bad); color:#fff; }
+      .post-body{ display:grid; grid-template-columns:1.25fr 1fr; gap:20px; align-items:center; }
+      @media (max-width:680px){ .post-body{ grid-template-columns:1fr; } }
+      .post-name{ font-size:21px; font-weight:800; margin:0 0 6px; }
+      .post-desc{ color:var(--ink-soft); margin:0 0 12px; }
+      .badge{
+        display:inline-block; font-weight:700; font-size:14px;
+        padding:6px 12px; border-radius:999px;
+      }
+      .badge.yes{ background:var(--ok-soft); color:var(--ok); }
+      .badge.no{ background:var(--bad-soft); color:var(--bad); }
+
+      /* ---------- SSA slider ---------- */
+      .slider-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:6px 0 2px; }
+      .slider-row label{ font-weight:600; }
+      .slider-val{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-weight:600; color:var(--amber); font-size:19px; }
+      input[type=range]{ flex:1 1 220px; accent-color:var(--amber); height:44px; }
+      .ssa-count{ font-size:clamp(19px,3.4vw,24px); font-weight:800; margin:12px 0 4px; }
+      .ssa-note{ color:var(--ink-soft); margin:0; max-width:44em; }
+
+      /* ---------- Practice ---------- */
+      .q{ padding:16px 0 4px; border-top:1px solid var(--line); }
+      .q:first-of-type{ border-top:0; padding-top:4px; }
+      .q-text{ font-weight:650; margin:0 0 4px; font-size:17.5px; }
+      .q-sub{ color:var(--muted); font-size:14.5px; margin:0 0 6px; }
+      .opt{
+        display:block; width:100%; text-align:left; font:inherit; cursor:pointer;
+        background:var(--surface); color:var(--ink);
+        border:1.5px solid var(--line); border-radius:8px;
+        padding:11px 14px; margin-top:8px; min-height:48px; font-weight:550;
+      }
+      .opt:hover{ border-color:var(--navy); }
+      .opt.ok{ border-color:var(--ok); background:var(--ok-soft); font-weight:700; }
+      .opt.no{ border-color:var(--bad); background:var(--bad-soft); }
+      .opt[disabled]{ cursor:default; opacity:.85; }
+      .fb{ min-height:1.5em; margin:8px 0 0; font-weight:650; }
+      .fb.ok{ color:var(--ok); } .fb.no{ color:var(--bad); }
+      .score{
+        margin-top:16px; font-weight:800; font-size:18px;
+        background:var(--surface-2); border-radius:8px; padding:12px 16px; display:none;
+      }
+      .score.show{ display:block; }
+
+      /* ---------- Summary ---------- */
+      .rules{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+      .rule-cell{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px; }
+      .rule-cell .r-name{ font-weight:800; font-size:19px; margin:0 0 2px; }
+      .rule-cell p{ margin:0; color:var(--ink-soft); font-size:14.5px; }
+      .rule-cell.works{ border-top:4px solid var(--ok); }
+      .rule-cell.fails{ border-top:4px solid var(--bad); }
+      footer{ margin-top:44px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="hero-kicker">Geometry · Interactive Lesson</p>
+            <h1>Triangle Congruence: Which Pieces Are Enough?</h1>
+            <p class="hero-sub">Two triangles are congruent when they are exactly the same size and shape. A triangle has six pieces — three sides and three angles — but you never need all six. Drag, slide, and test your way to the shortcuts that actually prove it.</p>
+          </div>
+          <svg class="hero-art" width="190" height="130" viewBox="0 0 190 130" aria-hidden="true">
+            <polygon points="18,104 84,104 50,26" fill="none" stroke="#7ea6e0" stroke-width="2.5"/>
+            <polygon points="106,104 172,104 138,26" fill="none" stroke="#f0a13c" stroke-width="2.5"/>
+            <line x1="42" y1="98" x2="60" y2="110" stroke="#f0a13c" stroke-width="3"/>
+            <line x1="130" y1="98" x2="148" y2="110" stroke="#f0a13c" stroke-width="3"/>
+            <line x1="63" y1="58" x2="76" y2="66" stroke="#7ea6e0" stroke-width="3"/>
+            <line x1="151" y1="58" x2="164" y2="66" stroke="#7ea6e0" stroke-width="3"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- ============ 1 · MATCH LAB ============ -->
+      <section aria-labelledby="h-lab">
+        <div class="sec-head"><span class="sec-num">01</span><h2 id="h-lab">The Match Lab</h2></div>
+        <p class="sec-lede">The navy triangle is the target. The amber triangle starts out the same size and shape — just moved and turned. <b>Drag the amber triangle by its middle to slide it, drag a corner to reshape it, or flip it over.</b> When every corner lands on the target, the two are congruent.</p>
+        <div class="card">
+          <div class="lab-grid">
+            <div>
+              <svg class="stage" id="labSvg" viewBox="0 0 460 340" role="img" aria-label="Draggable triangle matching area"></svg>
+              <p class="hint">Tip: if the amber triangle is a mirror image, no amount of sliding will line it up — use Flip.</p>
+              <div class="lab-actions">
+                <button class="btn primary" id="flipBtn" type="button">Flip the amber triangle</button>
+                <button class="btn" id="resetBtn" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="readout" aria-live="polite">
+              <h3>Side lengths</h3>
+              <div class="meas">
+                <table>
+                  <tr><th>Side</th><th>Target</th><th>Yours</th><th></th></tr>
+                  <tr><td>1</td><td id="t0">–</td><td id="m0">–</td><td><span class="match-dot" id="d0"></span></td></tr>
+                  <tr><td>2</td><td id="t1">–</td><td id="m1">–</td><td><span class="match-dot" id="d1"></span></td></tr>
+                  <tr><td>3</td><td id="t2">–</td><td id="m2">–</td><td><span class="match-dot" id="d2"></span></td></tr>
+                </table>
+              </div>
+              <div class="verdict" id="labVerdict">Not matching yet — keep going.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2 · POSTULATES ============ -->
+      <section aria-labelledby="h-post">
+        <div class="sec-head"><span class="sec-num">02</span><h2 id="h-post">The Shortcuts That Work</h2></div>
+        <p class="sec-lede">Checking all six pieces always works, but it is slow. Each shortcut below names a small set of matching pieces that <b>forces</b> the two triangles to be identical. Matching tick marks show equal sides; matching arcs show equal angles.</p>
+        <div class="card">
+          <div class="tabs" role="tablist" aria-label="Congruence shortcuts">
+            <button class="tab" role="tab" data-post="sss" aria-selected="true" type="button">SSS</button>
+            <button class="tab" role="tab" data-post="sas" aria-selected="false" type="button">SAS</button>
+            <button class="tab" role="tab" data-post="asa" aria-selected="false" type="button">ASA</button>
+            <button class="tab" role="tab" data-post="aas" aria-selected="false" type="button">AAS</button>
+            <button class="tab bad-tab" role="tab" data-post="ssa" aria-selected="false" type="button">SSA</button>
+          </div>
+          <div class="post-body">
+            <div id="postSvg"></div>
+            <div>
+              <p class="post-name" id="postName"></p>
+              <p class="post-desc" id="postDesc"></p>
+              <span class="badge yes" id="postBadge"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3 · SSA ============ -->
+      <section aria-labelledby="h-ssa">
+        <div class="sec-head"><span class="sec-num">03</span><h2 id="h-ssa">Why SSA Fails: The Swinging Side</h2></div>
+        <p class="sec-lede">SSA gives you two sides and an angle that is <b>not</b> between them. Below, angle A stays at 35° and side b stays at 10. Side a hangs from point C like a swinging door — slide it longer and shorter and watch where it can land on the base line.</p>
+        <div class="card">
+          <svg class="stage" id="ssaSvg" viewBox="0 0 420 230" role="img" aria-label="SSA ambiguous case diagram"></svg>
+          <div class="slider-row">
+            <label for="ssaSlider">Side a</label>
+            <input id="ssaSlider" type="range" min="30" max="110" value="60" />
+            <span class="slider-val" id="ssaVal"></span>
+          </div>
+          <p class="ssa-count" id="ssaCount" aria-live="polite"></p>
+          <p class="ssa-note" id="ssaNote"></p>
+        </div>
+      </section>
+
+      <!-- ============ 4 · PRACTICE ============ -->
+      <section aria-labelledby="h-prac">
+        <div class="sec-head"><span class="sec-num">04</span><h2 id="h-prac">Check Yourself</h2></div>
+        <p class="sec-lede">For each set of matching pieces, decide: does it prove the triangles are congruent — and if so, by which shortcut?</p>
+        <div class="card" id="quizCard"></div>
+      </section>
+
+      <!-- ============ SUMMARY ============ -->
+      <section aria-labelledby="h-sum">
+        <div class="sec-head"><span class="sec-num">05</span><h2 id="h-sum">The Rules, On One Line Each</h2></div>
+        <p class="sec-lede">Four shortcuts prove congruence. One famous impostor does not.</p>
+        <div class="rules">
+          <div class="rule-cell works"><p class="r-name">SSS</p><p>Three pairs of equal sides.</p></div>
+          <div class="rule-cell works"><p class="r-name">SAS</p><p>Two sides and the angle <b>between</b> them.</p></div>
+          <div class="rule-cell works"><p class="r-name">ASA</p><p>Two angles and the side <b>between</b> them.</p></div>
+          <div class="rule-cell works"><p class="r-name">AAS</p><p>Two angles and a side <b>not</b> between them.</p></div>
+          <div class="rule-cell fails"><p class="r-name">SSA</p><p>Two sides and a non-included angle — the side can swing to two spots.</p></div>
+        </div>
+      </section>
+
+      <footer>An interactive geometry lesson on triangle congruence — SSS, SAS, ASA, AAS, and why SSA is not enough.</footer>
+    </div>
+
+    <script>
+      /* ================= helpers ================= */
+      function dist(a, b){ return Math.hypot(b[0]-a[0], b[1]-a[1]); }
+      function unit(a, b){ var d = dist(a,b); return [(b[0]-a[0])/d, (b[1]-a[1])/d]; }
+      function fmt(n){ return n.toFixed(1); }
+
+      /* Draw one triangle (in an SVG string) with side tick marks and angle arcs.
+         sm = ticks per side [s01, s12, s20], am = arcs per vertex [v0, v1, v2]. */
+      function triSVG(pts, sm, am, stroke, fill){
+        var s = '<polygon points="' + pts.map(function(p){ return p.join(','); }).join(' ') +
+          '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5" stroke-linejoin="round"/>';
+        [[0,1],[1,2],[2,0]].forEach(function(e, i){
+          var a = pts[e[0]], b = pts[e[1]];
+          var m = [(a[0]+b[0])/2, (a[1]+b[1])/2], u = unit(a,b), n = [-u[1], u[0]];
+          for (var k = 0; k < sm[i]; k++){
+            var o = (k - (sm[i]-1)/2) * 8;
+            var cx = m[0] + u[0]*o, cy = m[1] + u[1]*o;
+            s += '<line x1="' + (cx - n[0]*7) + '" y1="' + (cy - n[1]*7) + '" x2="' + (cx + n[0]*7) + '" y2="' + (cy + n[1]*7) +
+              '" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>';
+          }
+        });
+        pts.forEach(function(v, i){
+          var p = pts[(i+1)%3], q = pts[(i+2)%3];
+          var u = unit(v,p), w = unit(v,q);
+          var sw = (u[0]*w[1] - u[1]*w[0]) > 0 ? 1 : 0;
+          for (var k = 0; k < am[i]; k++){
+            var r = 17 + k*7;
+            s += '<path d="M' + (v[0]+u[0]*r) + ' ' + (v[1]+u[1]*r) + ' A' + r + ' ' + r + ' 0 0 ' + sw + ' ' +
+              (v[0]+w[0]*r) + ' ' + (v[1]+w[1]*r) + '" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>';
+          }
+        });
+        return s;
+      }
+
+      /* ================= 1 · Match Lab ================= */
+      var TARGET = [[70,280],[290,290],[160,80]];
+      var START  = [[225.93,241.89],[309.84,38.27],[445.23,244.84]]; /* exact copy of the target: reflected + rotated 115° */
+      var mine = START.map(function(p){ return p.slice(); });
+      var labSvg = document.getElementById('labSvg');
+      var NS = 'http://www.w3.org/2000/svg';
+
+      function el(name, attrs){
+        var e = document.createElementNS(NS, name);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+      function targetSides(){ return [dist(TARGET[0],TARGET[1]), dist(TARGET[1],TARGET[2]), dist(TARGET[2],TARGET[0])]; }
+      function mySides(){ return [dist(mine[0],mine[1]), dist(mine[1],mine[2]), dist(mine[2],mine[0])]; }
+
+      var gridG, targetPoly, myPoly, handles = [];
+      function buildLab(){
+        labSvg.innerHTML = '';
+        gridG = el('g', {});
+        for (var x = 20; x < 460; x += 20){
+          gridG.appendChild(el('line', {x1:x, y1:0, x2:x, y2:340, stroke:'var(--grid)', 'stroke-width':1}));
+        }
+        for (var y = 20; y < 340; y += 20){
+          gridG.appendChild(el('line', {x1:0, y1:y, x2:460, y2:y, stroke:'var(--grid)', 'stroke-width':1}));
+        }
+        labSvg.appendChild(gridG);
+        targetPoly = el('polygon', { fill:'var(--navy)', 'fill-opacity':'.16', stroke:'var(--navy)', 'stroke-width':2.5, 'stroke-linejoin':'round' });
+        labSvg.appendChild(targetPoly);
+        myPoly = el('polygon', { fill:'var(--amber)', 'fill-opacity':'.28', stroke:'var(--amber)', 'stroke-width':2.5, 'stroke-linejoin':'round', style:'cursor:grab' });
+        labSvg.appendChild(myPoly);
+        handles = mine.map(function(_, i){
+          var c = el('circle', { r:13, fill:'var(--amber)', stroke:'var(--surface)', 'stroke-width':3, style:'cursor:grab', 'data-i':i });
+          labSvg.appendChild(c);
+          return c;
+        });
+        drawLab();
+      }
+      function drawLab(){
+        targetPoly.setAttribute('points', TARGET.map(function(p){ return p.join(','); }).join(' '));
+        myPoly.setAttribute('points', mine.map(function(p){ return p.join(','); }).join(' '));
+        mine.forEach(function(p, i){ handles[i].setAttribute('cx', p[0]); handles[i].setAttribute('cy', p[1]); });
+        var ts = targetSides().slice().sort(function(a,b){ return a-b; });
+        var ms = mySides().slice().sort(function(a,b){ return a-b; });
+        var scale = 20; /* px per unit for readout */
+        var all = true;
+        for (var i = 0; i < 3; i++){
+          document.getElementById('t'+i).textContent = fmt(ts[i]/scale);
+          document.getElementById('m'+i).textContent = fmt(ms[i]/scale);
+          var okSide = Math.abs(ts[i]-ms[i]) < 3;
+          document.getElementById('d'+i).className = 'match-dot' + (okSide ? ' yes' : '');
+          if (!okSide) all = false;
+        }
+        /* positional congruence: every vertex of mine sits on a target vertex */
+        var placed = mine.every(function(p){
+          return TARGET.some(function(t){ return dist(p,t) < 16; });
+        });
+        var v = document.getElementById('labVerdict');
+        if (placed){
+          v.className = 'verdict yes';
+          v.textContent = 'Congruent! Every corner lines up — same size, same shape.';
+        } else if (all){
+          v.className = 'verdict yes';
+          v.textContent = 'Same side lengths — so the triangles ARE congruent. Now slide it on top of the target to see it.';
+        } else {
+          v.className = 'verdict';
+          v.textContent = 'Not matching yet — the side lengths differ. Drag the corners to fix the shape.';
+        }
+      }
+      function svgPoint(evt){
+        var pt = labSvg.createSVGPoint();
+        pt.x = evt.clientX; pt.y = evt.clientY;
+        return pt.matrixTransform(labSvg.getScreenCTM().inverse());
+      }
+      var dragMode = null, dragIdx = -1, lastPt = null;
+      labSvg.addEventListener('pointerdown', function(evt){
+        var p = svgPoint(evt);
+        lastPt = [p.x, p.y];
+        var hit = -1;
+        mine.forEach(function(v, i){ if (dist([p.x,p.y], v) < 20) hit = i; });
+        if (hit >= 0){ dragMode = 'vertex'; dragIdx = hit; }
+        else { dragMode = 'move'; }
+        labSvg.setPointerCapture(evt.pointerId);
+        evt.preventDefault();
+      });
+      labSvg.addEventListener('pointermove', function(evt){
+        if (!dragMode) return;
+        var p = svgPoint(evt);
+        if (dragMode === 'vertex'){
+          mine[dragIdx] = [Math.max(14, Math.min(446, p.x)), Math.max(14, Math.min(326, p.y))];
+          /* snap to a target vertex when close */
+          TARGET.forEach(function(t){ if (dist(mine[dragIdx], t) < 15) mine[dragIdx] = t.slice(); });
+        } else {
+          var dx = p.x - lastPt[0], dy = p.y - lastPt[1];
+          mine = mine.map(function(v){ return [v[0]+dx, v[1]+dy]; });
+          /* snap whole triangle when all vertices are near their targets in some order */
+          var snapped = true;
+          var used = {};
+          var cand = mine.map(function(v){
+            var best = null, bd = 1e9;
+            TARGET.forEach(function(t, ti){ var d = dist(v,t); if (d < bd){ bd = d; best = ti; } });
+            if (bd >= 15 || used[best]) snapped = false;
+            used[best] = true;
+            return best;
+          });
+          if (snapped) mine = cand.map(function(ti){ return TARGET[ti].slice(); });
+        }
+        lastPt = [p.x, p.y];
+        drawLab();
+      });
+      ['pointerup','pointercancel'].forEach(function(ev){
+        labSvg.addEventListener(ev, function(){ dragMode = null; dragIdx = -1; });
+      });
+      document.getElementById('flipBtn').addEventListener('click', function(){
+        var cx = (mine[0][0]+mine[1][0]+mine[2][0])/3;
+        mine = mine.map(function(p){ return [2*cx - p[0], p[1]]; });
+        drawLab();
+      });
+      document.getElementById('resetBtn').addEventListener('click', function(){
+        mine = START.map(function(p){ return p.slice(); });
+        drawLab();
+      });
+      buildLab();
+
+      /* ================= 2 · Postulates ================= */
+      var POSTS = {
+        sss: { sm:[1,2,3], am:[0,0,0], name:'SSS — Side, Side, Side',
+          desc:'All three pairs of sides are equal. Three fixed lengths lock the shape completely: the triangle cannot flex or bend into a different one.',
+          ok:true, badge:'Proves congruence' },
+        sas: { sm:[1,0,2], am:[1,0,0], name:'SAS — Side, Angle, Side',
+          desc:'Two pairs of sides are equal and the angle between them is equal. That included angle fixes exactly where the third side must land.',
+          ok:true, badge:'Proves congruence' },
+        asa: { sm:[1,0,0], am:[1,2,0], name:'ASA — Angle, Side, Angle',
+          desc:'Two pairs of angles are equal and the side between them is equal. The two angles aim the other sides, and the included side sets the scale.',
+          ok:true, badge:'Proves congruence' },
+        aas: { sm:[0,1,0], am:[1,2,0], name:'AAS — Angle, Angle, Side',
+          desc:'Two pairs of angles and a side that is not between them. Two angles determine the third (they sum to 180°), so AAS turns into ASA — it works for the same reason.',
+          ok:true, badge:'Proves congruence' },
+        ssa: { sm:[1,1,0], am:[1,0,0], name:'SSA — Side, Side, Angle',
+          desc:'Two pairs of sides and an angle that is NOT between them. The second side can swing like a door and land in two different places — two different triangles from the same pieces. See it in the next section.',
+          ok:false, badge:'Does NOT prove congruence' }
+      };
+      var P = [[45,150],[160,158],[95,42]];
+      function pairSVG(sm, am){
+        var p2 = P.map(function(p){ return [225 + (185 - p[0]), 200 - p[1]]; });
+        return '<svg class="stage" viewBox="0 0 410 200" role="img" aria-label="Two triangles with matching marks">' +
+          triSVG(P, sm, am, 'var(--navy)', 'var(--blue-soft)') +
+          triSVG(p2, sm, am, 'var(--amber)', 'var(--amber-soft)') + '</svg>';
+      }
+      function showPost(key){
+        var d = POSTS[key];
+        document.getElementById('postSvg').innerHTML = pairSVG(d.sm, d.am);
+        document.getElementById('postName').textContent = d.name;
+        document.getElementById('postDesc').textContent = d.desc;
+        var b = document.getElementById('postBadge');
+        b.textContent = d.badge;
+        b.className = 'badge ' + (d.ok ? 'yes' : 'no');
+        document.querySelectorAll('.tab').forEach(function(t){
+          t.setAttribute('aria-selected', t.getAttribute('data-post') === key ? 'true' : 'false');
+        });
+      }
+      document.querySelectorAll('.tab').forEach(function(t){
+        t.addEventListener('click', function(){ showPost(t.getAttribute('data-post')); });
+      });
+      showPost('sss');
+
+      /* ================= 3 · SSA slider ================= */
+      var ssaSvg = document.getElementById('ssaSvg');
+      function drawSSA(){
+        var a = document.getElementById('ssaSlider').value / 10;
+        var r = a * 20;
+        var A = [40, 200];
+        var C = [A[0] + 200 * Math.cos(35 * Math.PI/180), A[1] - 200 * Math.sin(35 * Math.PI/180)];
+        var dy = A[1] - C[1];
+        var B = [];
+        if (r >= dy){
+          var dx = Math.sqrt(r*r - dy*dy);
+          [C[0]-dx, C[0]+dx].forEach(function(x){ if (x > A[0]+1 && x < 415) B.push(x); });
+        }
+        var s = '<line x1="30" y1="200" x2="415" y2="200" stroke="var(--muted)" stroke-width="1.5"/>' +
+          '<circle cx="' + C[0] + '" cy="' + C[1] + '" r="' + r + '" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 5"/>' +
+          '<line x1="' + A[0] + '" y1="' + A[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="var(--ink)" stroke-width="2.5"/>' +
+          '<text x="' + (A[0]+52) + '" y="190" fill="var(--ink)" font-size="14" font-weight="600">35°</text>' +
+          '<text x="' + ((A[0]+C[0])/2 - 36) + '" y="' + ((A[1]+C[1])/2 - 8) + '" fill="var(--ink)" font-size="14" font-weight="600">b = 10</text>' +
+          '<text x="' + A[0] + '" y="222" fill="var(--ink)" font-size="14" font-weight="700">A</text>' +
+          '<text x="' + (C[0]-4) + '" y="' + (C[1]-12) + '" fill="var(--ink)" font-size="14" font-weight="700">C</text>';
+        B.forEach(function(x, i){
+          var col = i ? 'var(--bad)' : 'var(--blue)';
+          s += '<polygon points="' + A[0] + ',' + A[1] + ' ' + x + ',200 ' + C[0] + ',' + C[1] +
+            '" fill="' + col + '" fill-opacity=".18" stroke="' + col + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+            '<circle cx="' + x + '" cy="200" r="5.5" fill="' + col + '"/>' +
+            '<text x="' + (x-4) + '" y="222" fill="var(--ink)" font-size="14" font-weight="700">B' + (B.length > 1 ? (i+1) : '') + '</text>';
+        });
+        s += '<circle cx="' + C[0] + '" cy="' + C[1] + '" r="5" fill="var(--ink)"/>';
+        ssaSvg.innerHTML = s;
+        document.getElementById('ssaVal').textContent = 'a = ' + a.toFixed(1);
+        var count = document.getElementById('ssaCount'), note = document.getElementById('ssaNote');
+        if (B.length === 0){
+          count.textContent = '0 triangles';
+          note.textContent = 'Side a is too short to reach the base line at all. The pieces cannot even form one triangle.';
+        } else if (B.length === 1){
+          count.textContent = '1 triangle — this time';
+          note.textContent = 'At this one length the swinging side lands in a single spot. But a congruence rule has to work every time, and SSA does not — keep sliding.';
+        } else {
+          count.textContent = '2 different triangles';
+          note.textContent = 'The same angle A, the same side b, and the same side a build two triangles that are clearly not the same shape. That is why SSA can never prove congruence.';
+        }
+      }
+      document.getElementById('ssaSlider').addEventListener('input', drawSSA);
+      drawSSA();
+
+      /* ================= 4 · Practice ================= */
+      var QUIZ = [
+        { q:'All three sides of one triangle match all three sides of another.',
+          sub:'Which shortcut proves they are congruent?',
+          opts:['SSS','SAS','Not enough'], a:'SSS',
+          why:'Three equal sides lock the shape — SSS.' },
+        { q:'Two sides match, and the angle between those sides matches.',
+          sub:'Which shortcut proves they are congruent?',
+          opts:['ASA','SAS','Not enough'], a:'SAS',
+          why:'The angle sits between the two sides — that is SAS.' },
+        { q:'Two sides match, and an angle that is NOT between them matches.',
+          sub:'Does this prove the triangles are congruent?',
+          opts:['Yes — SAS','Yes — SSS','Not enough'], a:'Not enough',
+          why:'That is SSA. The unmatched side can swing to two positions, so the triangles may differ.' },
+        { q:'Two angles match, and a side that is not between the angles matches.',
+          sub:'Which shortcut proves they are congruent?',
+          opts:['AAS','SSA','Not enough'], a:'AAS',
+          why:'Two angles fix the third angle (180° total), so AAS works just like ASA.' }
+      ];
+      var quizCard = document.getElementById('quizCard');
+      var firstTryCorrect = 0, questionsDone = 0;
+      QUIZ.forEach(function(item, qi){
+        var block = document.createElement('div');
+        block.className = 'q';
+        var html = '<p class="q-text">' + (qi+1) + '. ' + item.q + '</p><p class="q-sub">' + item.sub + '</p>';
+        item.opts.forEach(function(o){
+          html += '<button class="opt" type="button" data-q="' + qi + '" data-o="' + o + '">' + o + '</button>';
+        });
+        html += '<p class="fb" id="fb' + qi + '" aria-live="polite"></p>';
+        block.innerHTML = html;
+        quizCard.appendChild(block);
+      });
+      var score = document.createElement('div');
+      score.className = 'score'; score.id = 'quizScore';
+      quizCard.appendChild(score);
+      quizCard.addEventListener('click', function(evt){
+        var btn = evt.target.closest('.opt');
+        if (!btn || btn.disabled) return;
+        var qi = +btn.getAttribute('data-q');
+        var item = QUIZ[qi];
+        var fb = document.getElementById('fb' + qi);
+        var block = btn.closest('.q');
+        var ok = btn.getAttribute('data-o') === item.a;
+        btn.classList.add(ok ? 'ok' : 'no');
+        if (ok){
+          if (!block.dataset.tried) firstTryCorrect++;
+          fb.className = 'fb ok';
+          fb.textContent = 'Correct. ' + item.why;
+          quizCard.querySelectorAll('.opt[data-q="' + qi + '"]').forEach(function(b){ b.disabled = true; });
+          questionsDone++;
+          if (questionsDone === QUIZ.length){
+            var sc = document.getElementById('quizScore');
+            sc.className = 'score show';
+            sc.textContent = firstTryCorrect === QUIZ.length
+              ? 'Perfect — 4 out of 4 on the first try. SSS, SAS, ASA, AAS prove it; SSA does not.'
+              : 'All 4 finished — ' + firstTryCorrect + ' right on the first try. Remember the pattern: the angle in SAS must be between the sides, and SSA never proves congruence.';
+          }
+        } else {
+          block.dataset.tried = '1';
+          fb.className = 'fb no';
+          fb.textContent = 'Not quite — try another answer.';
+          btn.disabled = true;
+        }
+      });
+    </script>
+  </body>
+</html>
