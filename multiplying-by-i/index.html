@@ -1,1 +1,906 @@
-Placeholder - will be replaced by the uploaded lesson file.
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Multiplying by i — an interactive Algebra 2 lesson</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efece3;
+        --ink: #17233a;
+        --ink-soft: #45536e;
+        --line: #d8d2c2;
+        --navy: #101f3a;
+        --navy-2: #1b3057;
+        --gold: #b97e14;
+        --gold-soft: #f3e3bd;
+        --point: #6d28d9;
+        --point-soft: #e7ddfb;
+        --rot: #0e7a68;
+        --rot-soft: #d3ece7;
+        --bad: #b3362b;
+        --bad-soft: #f7dedb;
+        --good: #177245;
+        --good-soft: #d9edde;
+        --grid: #ddd8ca;
+        --grid-axis: #9aa3b5;
+        --plane-bg: #fffefb;
+        --shadow: 0 10px 30px rgba(16, 31, 58, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1526;
+          --surface: #14213c;
+          --surface-2: #1a2a4a;
+          --ink: #eef1f7;
+          --ink-soft: #b3bdd1;
+          --line: #2e4066;
+          --navy: #0a1428;
+          --navy-2: #16294d;
+          --gold: #e0a83c;
+          --gold-soft: #3d3012;
+          --point: #b79af5;
+          --point-soft: #2d2150;
+          --rot: #4fc4ae;
+          --rot-soft: #123832;
+          --bad: #f0938a;
+          --bad-soft: #47201d;
+          --good: #7fd69b;
+          --good-soft: #173d28;
+          --grid: #24365a;
+          --grid-axis: #5d6f92;
+          --plane-bg: #101d36;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+      .math, i.var { font-family: "STIX Two Text", Georgia, serif; font-style: italic; font-weight: 600; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: var(--navy);
+        color: #f2f4f9;
+        margin: 0 -20px;
+        padding: 40px 28px 34px;
+        border-bottom: 4px solid var(--gold);
+      }
+      .kicker {
+        font-size: .78rem; font-weight: 700; letter-spacing: .14em;
+        text-transform: uppercase; color: #e8bc55; margin: 0 0 10px;
+      }
+      header.hero h1 {
+        font-family: "STIX Two Text", Georgia, serif;
+        font-size: clamp(1.9rem, 5.5vw, 3rem);
+        line-height: 1.08; margin: 0 0 12px; font-weight: 700;
+      }
+      header.hero h1 .math { color: #e8bc55; }
+      header.hero p.lede { max-width: 620px; margin: 0 0 18px; color: #c9d2e4; font-size: 1.08rem; }
+      .goal-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .goal-chip {
+        border: 1px solid #3a5079; border-radius: 999px; padding: 6px 14px;
+        font-size: .88rem; color: #dbe3f1; background: var(--navy-2);
+      }
+      .goal-chip b { color: #e8bc55; font-weight: 700; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: 44px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .sec-num {
+        font-family: "STIX Two Text", Georgia, serif; font-weight: 700;
+        color: var(--gold); font-size: 1.5rem; line-height: 1;
+      }
+      h2 { font-family: "STIX Two Text", Georgia, serif; font-size: clamp(1.45rem, 3.5vw, 1.9rem); margin: 0; line-height: 1.15; }
+      .sec-sub { color: var(--ink-soft); margin: 4px 0 18px; max-width: 680px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 16px; box-shadow: var(--shadow);
+      }
+
+      /* ---------- Lab layout ---------- */
+      .lab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; overflow: hidden; }
+      .plane-side { padding: 18px 18px 10px; }
+      .plane-frame { background: var(--plane-bg); border: 1px solid var(--line); border-radius: 12px; }
+      svg.plane { display: block; width: 100%; height: auto; touch-action: none; }
+      .plane-hint { text-align: center; color: var(--ink-soft); font-size: .92rem; margin: 10px 4px 8px; }
+      .plane-hint b { color: var(--point); }
+      .control-side {
+        padding: 22px 22px 18px; border-left: 1px solid var(--line);
+        display: flex; flex-direction: column; gap: 16px;
+      }
+      @media (max-width: 840px) {
+        .lab { grid-template-columns: 1fr; }
+        .control-side { border-left: none; border-top: 1px solid var(--line); }
+      }
+
+      .readout {
+        background: var(--surface-2); border-radius: 10px; padding: 14px 16px;
+        font-size: 1.02rem;
+      }
+      .readout .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+      .readout .lbl { color: var(--ink-soft); font-size: .92rem; }
+      .readout .val { font-family: "STIX Two Text", Georgia, serif; font-weight: 600; white-space: nowrap; }
+      .val.z { color: var(--point); }
+      .val.iz { color: var(--rot); }
+      .turn-meter { display: flex; align-items: center; gap: 10px; font-size: .95rem; color: var(--ink-soft); }
+      .turn-dots { display: flex; gap: 6px; }
+      .turn-dots span {
+        width: 14px; height: 14px; border-radius: 50%;
+        border: 2px solid var(--gold); background: transparent;
+      }
+      .turn-dots span.on { background: var(--gold); }
+
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      button {
+        font: inherit; cursor: pointer; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--surface);
+        color: var(--ink); padding: 9px 16px; font-weight: 700; font-size: .98rem;
+        transition: transform .08s ease, background .15s ease;
+      }
+      button:hover { background: var(--surface-2); }
+      button:active { transform: scale(.97); }
+      button:focus-visible, input:focus-visible, .drag-handle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      button.primary { background: var(--navy); border-color: var(--navy); color: #f5f7fb; font-size: 1.05rem; padding: 11px 20px; }
+      @media (prefers-color-scheme: dark) { button.primary { background: var(--gold); border-color: var(--gold); color: #1c1503; } }
+      button.primary:hover { filter: brightness(1.12); background: var(--navy); }
+      @media (prefers-color-scheme: dark) { button.primary:hover { background: var(--gold); } }
+      button.ghost { font-weight: 400; }
+      button:disabled { opacity: .45; cursor: default; transform: none; }
+
+      .slider-block label { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 2px; }
+      .slider-block label output { font-family: "STIX Two Text", Georgia, serif; font-weight: 700; }
+      input[type="range"] { width: 100%; accent-color: var(--point); min-height: 2.25rem; }
+      .coord-note { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+
+      .rule-strip {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px;
+      }
+      @media (max-width: 640px) { .rule-strip { grid-template-columns: 1fr; } }
+      .rule-cell {
+        border-radius: 12px; padding: 14px 16px; text-align: center;
+        border: 1px solid var(--line); background: var(--surface);
+      }
+      .rule-cell .op { font-family: "STIX Two Text", Georgia, serif; font-size: 1.35rem; font-weight: 700; display: block; }
+      .rule-cell .what { color: var(--ink-soft); font-size: .95rem; }
+      .rule-cell.hot { border-color: var(--gold); background: var(--gold-soft); }
+
+      /* ---------- Quiz ---------- */
+      .quiz { padding: 22px; }
+      .quiz-q { font-size: 1.12rem; margin: 0 0 4px; }
+      .quiz-q .math { color: var(--point); }
+      .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+      @media (max-width: 560px) { .quiz-grid { grid-template-columns: 1fr; } }
+      button.opt {
+        text-align: left; font-weight: 400; padding: 12px 16px; font-size: 1.05rem;
+        display: flex; gap: 12px; align-items: baseline;
+      }
+      button.opt .letter {
+        font-family: "STIX Two Text", Georgia, serif; font-weight: 700;
+        background: var(--surface-2); border-radius: 6px; padding: 1px 9px;
+      }
+      button.opt.sel { border-color: var(--point); background: var(--point-soft); }
+      button.opt.right { border-color: var(--good); background: var(--good-soft); }
+      button.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+      .feedback { border-radius: 10px; padding: 14px 16px; margin-top: 14px; display: none; }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--good-soft); border: 1px solid var(--good); }
+      .feedback.bad { background: var(--bad-soft); border: 1px solid var(--bad); }
+      .feedback p { margin: 0 0 6px; }
+      .feedback p:last-child { margin-bottom: 0; }
+      .worked {
+        font-family: "STIX Two Text", Georgia, serif; font-size: 1.15rem; font-weight: 600;
+        background: var(--surface-2); border-radius: 10px; padding: 12px 16px; text-align: center;
+      }
+
+      /* ---------- Why it works ---------- */
+      .why { padding: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      @media (max-width: 720px) { .why { grid-template-columns: 1fr; } }
+      .why h3 { font-family: "STIX Two Text", Georgia, serif; margin: 0 0 8px; font-size: 1.2rem; }
+      .why p { margin: 0 0 10px; color: var(--ink-soft); }
+      .why p b, .why p .math { color: var(--ink); }
+      .step-map {
+        display: flex; flex-direction: column; gap: 10px; justify-content: center;
+      }
+      .step-map .map-row {
+        display: flex; align-items: center; gap: 12px; background: var(--surface-2);
+        border-radius: 10px; padding: 10px 14px; font-size: 1.05rem;
+      }
+      .step-map .arrow { color: var(--gold); font-weight: 700; font-size: 1.25rem; }
+      .transform-big {
+        text-align: center; font-family: "STIX Two Text", Georgia, serif;
+        font-size: 1.5rem; font-weight: 700; margin: 6px 0 2px;
+      }
+
+      /* ---------- Powers ---------- */
+      .powers { padding: 22px; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+      @media (max-width: 720px) { .powers { grid-template-columns: 1fr; justify-items: center; } }
+      svg.cycle { width: 230px; height: 230px; }
+      .pow-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+      .pow-controls label { font-weight: 700; }
+      input[type="number"] {
+        font: inherit; width: 7.5rem; padding: 8px 12px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font-family: "STIX Two Text", Georgia, serif; font-weight: 700; font-size: 1.1rem;
+      }
+      .pow-result { font-size: 1.08rem; }
+      .pow-result .big {
+        font-family: "STIX Two Text", Georgia, serif; font-size: 1.6rem; font-weight: 700;
+      }
+      .pow-result p { margin: 6px 0; color: var(--ink-soft); }
+      .pow-result p b, .pow-result .math { color: var(--ink); }
+
+      /* ---------- Practice ---------- */
+      .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      @media (max-width: 840px) { .practice-grid { grid-template-columns: 1fr; } }
+      .practice { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+      .practice .pnum {
+        font-family: "STIX Two Text", Georgia, serif; font-weight: 700; color: var(--gold);
+        font-size: 1.3rem;
+      }
+      .practice p { margin: 0; flex: 1; }
+      .practice .hint { color: var(--ink-soft); font-size: .94rem; }
+      .reasoning {
+        display: none; background: var(--surface-2); border-radius: 10px; padding: 12px 14px;
+        font-size: .98rem;
+      }
+      .reasoning.show { display: block; }
+      .reasoning .ans { font-family: "STIX Two Text", Georgia, serif; font-weight: 700; font-size: 1.12rem; display: block; margin-bottom: 4px; }
+
+      footer { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--ink-soft); font-size: .95rem; }
+      footer .math { color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <p class="kicker">Complex Numbers · Algebra 2</p>
+        <h1>What does multiplying by <span class="math">i</span> do?</h1>
+        <p class="lede">It doesn't just shuffle symbols around. On the complex plane, multiplying by <span class="math">i</span> turns every point a quarter-turn counterclockwise around the origin. Drag the point below and watch it happen.</p>
+        <div class="goal-row">
+          <span class="goal-chip">The rule: <b>(a, b) → (−b, a)</b></span>
+          <span class="goal-chip">Distance from 0 <b>never changes</b></span>
+          <span class="goal-chip">Four turns <b>bring you back</b></span>
+        </div>
+      </header>
+
+      <!-- ============ 1 · THE LAB ============ -->
+      <section aria-labelledby="lab-h">
+        <div class="sec-head"><span class="sec-num">1</span><h2 id="lab-h">The rotation lab</h2></div>
+        <p class="sec-sub">Drag the purple point anywhere on the plane. Its image under ×<span class="math">i</span> — the green point — follows along, always exactly one quarter-turn away. Then press the button and let the point actually make the turn.</p>
+
+        <div class="card lab">
+          <div class="plane-side">
+            <div class="plane-frame">
+              <svg class="plane" id="plane" viewBox="0 0 540 540" role="img" aria-label="Complex plane showing a draggable point z and its rotation after multiplying by i"></svg>
+            </div>
+            <p class="plane-hint">Drag <b>z</b> — or use the sliders. The dashed circle shows the distance from the origin: it stays the same after the turn.</p>
+          </div>
+
+          <div class="control-side">
+            <div class="readout" aria-live="polite">
+              <div class="row"><span class="lbl">Your point</span><span class="val z" id="ro-z">z = 3 + 2i</span></div>
+              <div class="row"><span class="lbl">After × i</span><span class="val iz" id="ro-iz">iz = −2 + 3i</span></div>
+              <div class="row"><span class="lbl">Coordinates</span><span class="val" id="ro-coords">(3, 2) → (−2, 3)</span></div>
+              <div class="row"><span class="lbl">Distance from origin</span><span class="val" id="ro-dist">|z| = √13 ≈ 3.61</span></div>
+              <div class="row"><span class="lbl">Angle of z</span><span class="val" id="ro-angle">33.7° → 123.7° after × i</span></div>
+            </div>
+
+            <div class="turn-meter">
+              <div class="turn-dots" id="turn-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <span id="turn-label">0 quarter-turns so far — a full circle is 4.</span>
+            </div>
+
+            <div class="btn-row">
+              <button class="primary" id="btn-times-i" type="button">Multiply by i — turn 90° ↺</button>
+            </div>
+            <div class="btn-row">
+              <button id="btn-times-negi" type="button">Multiply by −i (90° ↻)</button>
+              <button id="btn-times-neg1" type="button">Multiply by −1 (180°)</button>
+            </div>
+            <div class="btn-row">
+              <button class="ghost" id="btn-example" type="button">Back to 3 + 2i</button>
+              <button class="ghost" id="btn-random" type="button">Surprise me</button>
+            </div>
+
+            <div class="slider-block">
+              <label for="slider-a">Real part <span class="math">a</span> <output id="out-a">3</output></label>
+              <input type="range" id="slider-a" min="-4" max="4" step="0.5" value="3" />
+            </div>
+            <div class="slider-block">
+              <label for="slider-b">Imaginary part <span class="math">b</span> <output id="out-b">2</output></label>
+              <input type="range" id="slider-b" min="-4" max="4" step="0.5" value="2" />
+            </div>
+            <p class="coord-note">Tip: park the point on an axis — try <span class="math">z</span> = 1, or <span class="math">z</span> = <span class="math">i</span> — and multiply. Those two turns are the whole secret, as you'll see in part 3.</p>
+          </div>
+        </div>
+
+        <div class="rule-strip" aria-label="What each multiplier does">
+          <div class="rule-cell hot"><span class="op">× i</span><span class="what">90° counterclockwise</span></div>
+          <div class="rule-cell"><span class="op">× (−i)</span><span class="what">90° clockwise — it undoes × i</span></div>
+          <div class="rule-cell"><span class="op">× (−1)</span><span class="what">180° — two quarter-turns at once</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 2 · PREDICT ============ -->
+      <section aria-labelledby="quiz-h">
+        <div class="sec-head"><span class="sec-num">2</span><h2 id="quiz-h">Predict first</h2></div>
+        <p class="sec-sub">Before reaching for algebra, make a call. This is the opening question from the written lesson.</p>
+
+        <div class="card quiz">
+          <p class="quiz-q">The purple point in the lab started at <span class="math">3 + 2i</span>. Which point represents <span class="math">i(3 + 2i)</span>?</p>
+          <div class="quiz-grid" role="group" aria-label="Answer choices">
+            <button class="opt" type="button" data-choice="A"><span class="letter">A</span><span class="math">2 − 3i</span></button>
+            <button class="opt" type="button" data-choice="B"><span class="letter">B</span><span class="math">−3 − 2i</span></button>
+            <button class="opt" type="button" data-choice="C"><span class="letter">C</span><span class="math">−2 + 3i</span></button>
+            <button class="opt" type="button" data-choice="D"><span class="letter">D</span><span class="math">2 + 3i</span></button>
+          </div>
+          <div class="btn-row">
+            <button class="primary" id="quiz-check" type="button">Check my prediction</button>
+            <button class="ghost" id="quiz-reset" type="button">Try again</button>
+          </div>
+          <div class="feedback" id="quiz-feedback" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============ 3 · WHY ============ -->
+      <section aria-labelledby="why-h">
+        <div class="sec-head"><span class="sec-num">3</span><h2 id="why-h">Why it works — for any point</h2></div>
+        <p class="sec-sub">The rotation isn't a coincidence of 3 + 2i. It falls straight out of <span class="math">i</span>² = −1.</p>
+
+        <div class="worked">i(3 + 2i) = 3i + 2i² = 3i − 2 = −2 + 3i</div>
+        <p style="text-align:center; color:var(--ink-soft); margin:10px 0 18px;">The move from (3, 2) to (−2, 3) is a quarter-turn counterclockwise about the origin — exactly what the lab showed.</p>
+
+        <div class="card why">
+          <div>
+            <h3>The algebra</h3>
+            <p>Take any complex number <span class="math">a + bi</span> and multiply:</p>
+            <p class="worked" style="text-align:left;">i(a + bi) = ai + bi² = −b + ai</p>
+            <p>The new real part is the <b>negated</b> old imaginary part. The new imaginary part is the old real part, untouched. In coordinates:</p>
+            <p class="transform-big">(a, b) → (−b, a)</p>
+          </div>
+          <div>
+            <h3>The picture</h3>
+            <p>Multiplying by <span class="math">i</span> sends the two basic steps like this:</p>
+            <div class="step-map">
+              <div class="map-row"><span class="math">1</span><span class="arrow">→</span><span class="math">i</span><span style="color:var(--ink-soft)">a step right becomes a step up</span></div>
+              <div class="map-row"><span class="math">i</span><span class="arrow">→</span><span class="math">−1</span><span style="color:var(--ink-soft)">a step up becomes a step left</span></div>
+            </div>
+            <p style="margin-top:12px;">Every point is built from those two steps, so the whole plane turns together — 90° counterclockwise about the origin, with every distance from the origin preserved.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4 · POWERS ============ -->
+      <section aria-labelledby="pow-h">
+        <div class="sec-head"><span class="sec-num">4</span><h2 id="pow-h">Four turns bring you back</h2></div>
+        <p class="sec-sub">Each multiplication by <span class="math">i</span> is one more quarter-turn. Start at 1 and keep turning: after four turns you're home, so the powers of <span class="math">i</span> repeat in a cycle of four. Step through it, or jump straight to a huge exponent.</p>
+
+        <div class="card powers">
+          <svg class="cycle" id="cycle" viewBox="0 0 230 230" role="img" aria-label="Cycle diagram of the powers of i: 1, i, negative 1, negative i"></svg>
+          <div>
+            <div class="pow-controls">
+              <button id="pow-prev" type="button">← One turn back</button>
+              <button id="pow-next" type="button">One more turn →</button>
+            </div>
+            <div class="pow-controls">
+              <label for="pow-input">Jump to i <sup>n</sup> where n =</label>
+              <input type="number" id="pow-input" min="0" max="99999" step="1" value="23" />
+              <button class="ghost" type="button" data-pow="23">Try n = 23</button>
+              <button class="ghost" type="button" data-pow="2026">Try n = 2026</button>
+            </div>
+            <div class="pow-result" id="pow-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5 · TRY IT ============ -->
+      <section aria-labelledby="try-h">
+        <div class="sec-head"><span class="sec-num">5</span><h2 id="try-h">Try it</h2></div>
+        <p class="sec-sub">Work each one with the quarter-turn before you peek. You can test every answer in the lab above.</p>
+
+        <div class="practice-grid">
+          <div class="card practice">
+            <span class="pnum">1</span>
+            <p>Find <span class="math">i(−2 + 3i)</span>. What happens to the real and imaginary parts?</p>
+            <p class="hint">Use (a, b) → (−b, a) on the point (−2, 3).</p>
+            <button type="button" class="reveal-btn" data-target="r1">Show reasoning</button>
+            <div class="reasoning" id="r1">
+              <span class="ans">−3 − 2i</span>
+              Negate the original imaginary part (3 → −3) to get the new real part. The original real part (−2) becomes the new imaginary part.
+            </div>
+          </div>
+
+          <div class="card practice">
+            <span class="pnum">2</span>
+            <p>Find <span class="math">i</span><sup>2026</sup>. How many quarter-turns remain after the full turns?</p>
+            <p class="hint">Divide 2026 by 4 and keep only the remainder.</p>
+            <button type="button" class="reveal-btn" data-target="r2">Show reasoning</button>
+            <div class="reasoning" id="r2">
+              <span class="ans">−1</span>
+              Since 2026 = 4 × 506 + 2, two quarter-turns remain after the full turns. Two turns is a half-turn: <span class="math">i</span>² = −1.
+            </div>
+          </div>
+
+          <div class="card practice">
+            <span class="pnum">3</span>
+            <p>Multiplying <span class="math">z</span> by <span class="math">i</span> gives <span class="math">4 − i</span>. What was <span class="math">z</span>? Explain your move.</p>
+            <p class="hint">Undo a counterclockwise turn with a clockwise one.</p>
+            <button type="button" class="reveal-btn" data-target="r3">Show reasoning</button>
+            <div class="reasoning" id="r3">
+              <span class="ans">−1 − 4i</span>
+              Multiply by −<span class="math">i</span> to undo multiplication by <span class="math">i</span>. That turns (4, −1) by 90° clockwise, landing on (−1, −4).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p><b>The one-line summary:</b> multiplying by <span class="math">i</span> rotates the complex plane 90° counterclockwise — <span class="math">(a, b) → (−b, a)</span> — and four multiplications make a full turn, which is why the powers of <span class="math">i</span> cycle every four. Interactive companion to the written lesson “What does multiplying by <span class="math">i</span> do?”</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ================= formatting helpers ================= */
+        function fmtNum(n) {
+          var r = Math.round(n * 100) / 100;
+          if (Object.is(r, -0)) r = 0;
+          return ("" + r).replace("-", "−");
+        }
+        function fmtComplex(a, b) {
+          // returns e.g. "3 + 2i", "−2 + 3i", "i", "−1", "0", "2i", "3 − i"
+          var ra = Math.round(a * 100) / 100, rb = Math.round(b * 100) / 100;
+          if (ra === 0 && rb === 0) return "0";
+          var parts = [];
+          if (ra !== 0) parts.push({ v: ra, unit: "" });
+          if (rb !== 0) parts.push({ v: rb, unit: "i" });
+          var s = "";
+          parts.forEach(function (p, idx) {
+            var mag = Math.abs(p.v);
+            var magStr = (p.unit === "i" && mag === 1) ? "" : fmtNum(mag);
+            var term = magStr + p.unit;
+            if (idx === 0) s = (p.v < 0 ? "−" : "") + term;
+            else s += (p.v < 0 ? " − " : " + ") + term;
+          });
+          return s;
+        }
+        function fmtSqrt(n) {
+          var r = Math.round(Math.sqrt(n));
+          if (r * r === n) return "" + r;
+          return "√" + fmtNum(n) + " ≈ " + fmtNum(Math.sqrt(n));
+        }
+
+        /* ================= the plane ================= */
+        var svg = document.getElementById("plane");
+        var NS = "http://www.w3.org/2000/svg";
+        var C = 270, S = 54, EXT = 5; // center px, px per unit, half-extent in units
+
+        function px(a) { return C + a * S; }
+        function py(b) { return C - b * S; }
+        function el(name, attrs) {
+          var e = document.createElementNS(NS, name);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          return e;
+        }
+        function cssVar(name) {
+          return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        var state = { a: 3, b: 2, turns: 0, animating: false };
+
+        var gGrid = el("g", {}), gMain = el("g", {}), gTop = el("g", {});
+        svg.appendChild(gGrid); svg.appendChild(gMain); svg.appendChild(gTop);
+
+        function drawGrid() {
+          gGrid.innerHTML = "";
+          var grid = cssVar("--grid"), axis = cssVar("--grid-axis"), soft = cssVar("--ink-soft");
+          var u, i;
+          for (u = -EXT + 1; u < EXT; u++) {
+            if (u === 0) continue;
+            gGrid.appendChild(el("line", { x1: px(u), y1: 6, x2: px(u), y2: 534, stroke: grid, "stroke-width": 1 }));
+            gGrid.appendChild(el("line", { x1: 6, y1: py(u), x2: 534, y2: py(u), stroke: grid, "stroke-width": 1 }));
+          }
+          // axes
+          gGrid.appendChild(el("line", { x1: 8, y1: C, x2: 532, y2: C, stroke: axis, "stroke-width": 1.6 }));
+          gGrid.appendChild(el("line", { x1: C, y1: 532, x2: C, y2: 8, stroke: axis, "stroke-width": 1.6 }));
+          gGrid.appendChild(el("path", { d: "M532," + C + " l-10,-5 v10 z", fill: axis }));
+          gGrid.appendChild(el("path", { d: "M" + C + ",8 l-5,10 h10 z", fill: axis }));
+          // tick labels
+          for (i = -4; i <= 4; i++) {
+            if (i === 0) continue;
+            var tx = el("text", { x: px(i), y: C + 20, "text-anchor": "middle", "font-size": 13, fill: soft });
+            tx.textContent = ("" + i).replace("-", "−");
+            gGrid.appendChild(tx);
+            var ty = el("text", { x: C - 10, y: py(i) + 4, "text-anchor": "end", "font-size": 13, fill: soft });
+            ty.textContent = ("" + i).replace("-", "−");
+            gGrid.appendChild(ty);
+          }
+          var re = el("text", { x: 524, y: C - 12, "text-anchor": "end", "font-size": 16, "font-style": "italic", "font-weight": 700, fill: soft, "font-family": "'STIX Two Text', Georgia, serif" });
+          re.textContent = "Re"; gGrid.appendChild(re);
+          var im = el("text", { x: C + 12, y: 24, "font-size": 16, "font-style": "italic", "font-weight": 700, fill: soft, "font-family": "'STIX Two Text', Georgia, serif" });
+          im.textContent = "Im"; gGrid.appendChild(im);
+          var o = el("text", { x: C - 10, y: C + 20, "text-anchor": "end", "font-size": 13, fill: soft });
+          o.textContent = "0"; gGrid.appendChild(o);
+        }
+
+        var radiusCircle, arcPath, lineZ, lineIZ, ptIZ, ptZ, lblZ, lblIZ, arcArrow;
+        function buildMain() {
+          gMain.innerHTML = ""; gTop.innerHTML = "";
+          radiusCircle = el("circle", { fill: "none", stroke: cssVar("--gold"), "stroke-width": 1.4, "stroke-dasharray": "5 5", opacity: .8 });
+          arcPath = el("path", { fill: "none", stroke: cssVar("--gold"), "stroke-width": 2.4 });
+          arcArrow = el("path", { fill: cssVar("--gold") });
+          lineZ = el("line", { stroke: cssVar("--point"), "stroke-width": 3, "stroke-linecap": "round" });
+          lineIZ = el("line", { stroke: cssVar("--rot"), "stroke-width": 3, "stroke-linecap": "round" });
+          ptIZ = el("circle", { r: 8, fill: cssVar("--plane-bg"), stroke: cssVar("--rot"), "stroke-width": 3.5 });
+          ptZ = el("circle", { r: 13, fill: cssVar("--point"), stroke: "#fff", "stroke-width": 2.5, cursor: "grab", tabindex: "0", role: "slider",
+            "aria-label": "Point z. Use arrow keys to move it on the complex plane.", "aria-valuemin": -4, "aria-valuemax": 4 });
+          ptZ.setAttribute("class", "drag-handle");
+          lblZ = el("text", { "font-size": 17, "font-weight": 700, fill: cssVar("--point"), "font-family": "'STIX Two Text', Georgia, serif" });
+          lblIZ = el("text", { "font-size": 16, "font-weight": 700, fill: cssVar("--rot"), "font-family": "'STIX Two Text', Georgia, serif" });
+          gMain.appendChild(radiusCircle); gMain.appendChild(lineIZ); gMain.appendChild(lineZ);
+          gMain.appendChild(arcPath); gMain.appendChild(arcArrow);
+          gTop.appendChild(ptIZ); gTop.appendChild(lblIZ); gTop.appendChild(lblZ); gTop.appendChild(ptZ);
+          attachDrag();
+        }
+
+        function placeLabel(txt, a, b, otherA, otherB) {
+          // offset label away from origin and away from the other point
+          var dx = a >= 0 ? 18 : -18, dy = b >= 0 ? -14 : 24;
+          if (Math.abs(a - otherA) < 1 && a !== 0) dx = a > 0 ? 18 : -18;
+          txt.setAttribute("x", px(a) + dx);
+          txt.setAttribute("y", py(b) + dy);
+          txt.setAttribute("text-anchor", a >= 0 ? "start" : "end");
+        }
+
+        function render() {
+          var a = state.a, b = state.b;
+          var ia = -b, ib = a; // iz
+          var r = Math.hypot(a, b);
+          radiusCircle.setAttribute("cx", C); radiusCircle.setAttribute("cy", C);
+          radiusCircle.setAttribute("r", r * S);
+          radiusCircle.style.display = r > 0.01 ? "" : "none";
+
+          lineZ.setAttribute("x1", C); lineZ.setAttribute("y1", C);
+          lineZ.setAttribute("x2", px(a)); lineZ.setAttribute("y2", py(b));
+          lineIZ.setAttribute("x1", C); lineIZ.setAttribute("y1", C);
+          lineIZ.setAttribute("x2", px(ia)); lineIZ.setAttribute("y2", py(ib));
+
+          // quarter arc from z to iz
+          if (r > 0.01) {
+            var large = 0;
+            arcPath.setAttribute("d", "M" + px(a) + "," + py(b) + " A" + (r * S) + "," + (r * S) + " 0 " + large + " 0 " + px(ia) + "," + py(ib));
+            arcPath.style.display = ""; arcArrow.style.display = "";
+            // arrowhead at the iz end, tangent pointing in direction of travel
+            var ang = Math.atan2(ib, ia); // math angle of iz
+            var tipX = px(ia), tipY = py(ib);
+            // tangent direction for CCW motion at angle ang: (-sin, cos) in math coords -> screen y flips
+            var txv = -Math.sin(ang), tyv = -Math.cos(ang); // screen coords
+            var nx = Math.cos(ang), ny = -Math.sin(ang); // radial outward, screen coords
+            var s = 11;
+            var p1 = (tipX - txv * s + nx * s * 0.45) + "," + (tipY - tyv * s + ny * s * 0.45);
+            var p2 = (tipX - txv * s - nx * s * 0.45) + "," + (tipY - tyv * s - ny * s * 0.45);
+            arcArrow.setAttribute("d", "M" + tipX + "," + tipY + " L" + p1 + " L" + p2 + " z");
+          } else {
+            arcPath.style.display = "none"; arcArrow.style.display = "none";
+          }
+
+          ptZ.setAttribute("cx", px(a)); ptZ.setAttribute("cy", py(b));
+          ptZ.setAttribute("aria-valuenow", fmtNum(a) + "," + fmtNum(b));
+          ptZ.setAttribute("aria-valuetext", "z equals " + fmtComplex(a, b));
+          ptIZ.setAttribute("cx", px(ia)); ptIZ.setAttribute("cy", py(ib));
+
+          lblZ.textContent = "z = " + fmtComplex(a, b);
+          lblIZ.textContent = "iz = " + fmtComplex(ia, ib);
+          placeLabel(lblZ, a, b, ia, ib);
+          placeLabel(lblIZ, ia, ib, a, b);
+
+          // readouts
+          document.getElementById("ro-z").textContent = "z = " + fmtComplex(a, b);
+          document.getElementById("ro-iz").textContent = "iz = " + fmtComplex(ia, ib);
+          document.getElementById("ro-coords").textContent =
+            "(" + fmtNum(a) + ", " + fmtNum(b) + ") → (" + fmtNum(ia) + ", " + fmtNum(ib) + ")";
+          document.getElementById("ro-dist").textContent = "|z| = " + (r === 0 ? "0" : fmtSqrt(Math.round(r * r * 100) / 100));
+          var deg = Math.atan2(b, a) * 180 / Math.PI;
+          var deg2 = deg + 90; if (deg2 > 180) deg2 -= 360;
+          document.getElementById("ro-angle").textContent = r === 0 ? "— (z is at the origin)" :
+            fmtNum(Math.round(deg * 10) / 10) + "° → " + fmtNum(Math.round(deg2 * 10) / 10) + "° after × i";
+
+          // sliders
+          var sa = document.getElementById("slider-a"), sb = document.getElementById("slider-b");
+          if (document.activeElement !== sa) sa.value = a;
+          if (document.activeElement !== sb) sb.value = b;
+          document.getElementById("out-a").textContent = fmtNum(a);
+          document.getElementById("out-b").textContent = fmtNum(b);
+
+          // turn meter
+          var net = ((state.turns % 4) + 4) % 4;
+          var dots = document.getElementById("turn-dots").children;
+          for (var i = 0; i < 4; i++) dots[i].className = i < net ? "on" : "";
+          var lbl = document.getElementById("turn-label");
+          if (state.turns === 0) lbl.textContent = "0 quarter-turns so far — a full circle is 4.";
+          else lbl.textContent = "Net rotation: " + state.turns + " quarter-turn" + (Math.abs(state.turns) === 1 ? "" : "s") +
+            " (" + fmtNum(state.turns * 90) + "°) — back at the start every 4.";
+        }
+
+        /* ---- dragging ---- */
+        var dragging = false;
+        function attachDrag() {
+          ptZ.addEventListener("pointerdown", function (ev) {
+            dragging = true;
+            ptZ.setPointerCapture(ev.pointerId);
+            ptZ.style.cursor = "grabbing";
+            ev.preventDefault();
+          });
+          ptZ.addEventListener("pointermove", function (ev) {
+            if (!dragging) return;
+            var rect = svg.getBoundingClientRect();
+            var x = (ev.clientX - rect.left) / rect.width * 540;
+            var y = (ev.clientY - rect.top) / rect.height * 540;
+            var a = (x - C) / S, b = (C - y) / S;
+            a = Math.round(a * 2) / 2; b = Math.round(b * 2) / 2;
+            a = Math.max(-4, Math.min(4, a)); b = Math.max(-4, Math.min(4, b));
+            state.a = a; state.b = b; state.turns = 0;
+            render();
+          });
+          function end() { dragging = false; ptZ.style.cursor = "grab"; }
+          ptZ.addEventListener("pointerup", end);
+          ptZ.addEventListener("pointercancel", end);
+          ptZ.addEventListener("keydown", function (ev) {
+            var step = ev.shiftKey ? 1 : 0.5, used = true;
+            if (ev.key === "ArrowRight") state.a = Math.min(4, state.a + step);
+            else if (ev.key === "ArrowLeft") state.a = Math.max(-4, state.a - step);
+            else if (ev.key === "ArrowUp") state.b = Math.min(4, state.b + step);
+            else if (ev.key === "ArrowDown") state.b = Math.max(-4, state.b - step);
+            else used = false;
+            if (used) { state.turns = 0; render(); ev.preventDefault(); }
+          });
+        }
+
+        /* ---- rotation animation ---- */
+        function animateTurn(quarterTurns) {
+          if (state.animating) return;
+          var a0 = state.a, b0 = state.b;
+          var r = Math.hypot(a0, b0);
+          if (r < 0.01) { state.turns += quarterTurns; render(); return; }
+          var startAng = Math.atan2(b0, a0);
+          var delta = quarterTurns * Math.PI / 2;
+          var dur = Math.abs(quarterTurns) === 2 ? 750 : 600;
+          var t0 = null;
+          state.animating = true;
+          setButtonsEnabled(false);
+          function frame(ts) {
+            if (!t0) t0 = ts;
+            var t = Math.min(1, (ts - t0) / dur);
+            var e = 1 - Math.pow(1 - t, 3); // easeOutCubic
+            var ang = startAng + delta * e;
+            state.a = Math.round(r * Math.cos(ang) * 1000) / 1000;
+            state.b = Math.round(r * Math.sin(ang) * 1000) / 1000;
+            render();
+            if (t < 1) requestAnimationFrame(frame);
+            else {
+              // land exactly on the algebraic result
+              if (quarterTurns === 1) { state.a = -b0; state.b = a0; }
+              else if (quarterTurns === -1) { state.a = b0; state.b = -a0; }
+              else { state.a = -a0; state.b = -b0; }
+              state.turns += quarterTurns;
+              state.animating = false;
+              setButtonsEnabled(true);
+              render();
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+        function setButtonsEnabled(on) {
+          ["btn-times-i", "btn-times-negi", "btn-times-neg1", "btn-example", "btn-random"].forEach(function (id) {
+            document.getElementById(id).disabled = !on;
+          });
+        }
+
+        document.getElementById("btn-times-i").addEventListener("click", function () { animateTurn(1); });
+        document.getElementById("btn-times-negi").addEventListener("click", function () { animateTurn(-1); });
+        document.getElementById("btn-times-neg1").addEventListener("click", function () { animateTurn(2); });
+        document.getElementById("btn-example").addEventListener("click", function () {
+          state.a = 3; state.b = 2; state.turns = 0; render();
+        });
+        document.getElementById("btn-random").addEventListener("click", function () {
+          var opts = [[2, 1], [-1, 3], [4, -2], [-3, -1], [1, -4], [-2, 2], [3, 3], [0, 3], [4, 0], [-4, 1], [2, -3], [1, 1]];
+          var pick = opts[Math.floor(Math.random() * opts.length)];
+          if (pick[0] === state.a && pick[1] === state.b) pick = opts[(opts.indexOf(pick) + 3) % opts.length];
+          state.a = pick[0]; state.b = pick[1]; state.turns = 0; render();
+        });
+        document.getElementById("slider-a").addEventListener("input", function (ev) {
+          state.a = parseFloat(ev.target.value); state.turns = 0; render();
+        });
+        document.getElementById("slider-b").addEventListener("input", function (ev) {
+          state.b = parseFloat(ev.target.value); state.turns = 0; render();
+        });
+
+        drawGrid();
+        buildMain();
+        render();
+        // redraw grid colors if the OS theme flips while open
+        if (window.matchMedia) {
+          window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+            drawGrid(); buildMain(); render();
+          });
+        }
+
+        /* ================= quiz ================= */
+        var chosen = null, quizDone = false;
+        var opts = Array.prototype.slice.call(document.querySelectorAll("button.opt"));
+        var feedback = document.getElementById("quiz-feedback");
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (quizDone) return;
+            chosen = btn.getAttribute("data-choice");
+            opts.forEach(function (b) { b.classList.remove("sel"); });
+            btn.classList.add("sel");
+            feedback.className = "feedback"; feedback.innerHTML = "";
+          });
+        });
+        document.getElementById("quiz-check").addEventListener("click", function () {
+          if (!chosen) {
+            feedback.className = "feedback show bad";
+            feedback.innerHTML = "<p><b>Pick a point first.</b> Use the rule you saw in the lab: the coordinates of 3 + 2i trade places — with one sign change.</p>";
+            return;
+          }
+          opts.forEach(function (b) {
+            if (b.getAttribute("data-choice") === chosen) {
+              b.classList.remove("sel");
+              b.classList.add(chosen === "C" ? "right" : "wrong");
+            }
+            if (b.getAttribute("data-choice") === "C" && chosen === "C") b.classList.add("right");
+          });
+          if (chosen === "C") {
+            quizDone = true;
+            feedback.className = "feedback show good";
+            feedback.innerHTML =
+              "<p><b>That's it — point C.</b> Check it with algebra:</p>" +
+              "<p class='worked' style='margin:8px 0;'>i(3 + 2i) = 3i + 2i² = 3i − 2 = −2 + 3i</p>" +
+              "<p>On the grid, (3, 2) → (−2, 3): a quarter-turn counterclockwise about the origin. Set the lab back to 3 + 2i and press “Multiply by i” to watch the point land exactly there.</p>";
+          } else {
+            var hints = {
+              A: "2 − 3i is the clockwise turn — that's what × (−i) gives. Multiplying by i turns the other way.",
+              B: "−3 − 2i is a half-turn — that's × (−1), two quarter-turns at once. You only turned once.",
+              D: "2 + 3i swaps the parts but misses the sign change. The new real part must be the negated old imaginary part: −2, not 2."
+            };
+            feedback.className = "feedback show bad";
+            feedback.innerHTML = "<p><b>Not quite.</b> " + hints[chosen] + "</p><p>Try the coordinate rule: (a, b) → (−b, a), applied to (3, 2). Pick again.</p>";
+            quizDone = false;
+          }
+        });
+        document.getElementById("quiz-reset").addEventListener("click", function () {
+          chosen = null; quizDone = false;
+          opts.forEach(function (b) { b.classList.remove("sel", "right", "wrong"); });
+          feedback.className = "feedback"; feedback.innerHTML = "";
+        });
+
+        /* ================= powers cycle ================= */
+        var cycleSvg = document.getElementById("cycle");
+        var powN = 23;
+        var cycNodes = [];
+        function buildCycle() {
+          var soft = cssVar("--ink-soft"), line = cssVar("--line");
+          var pos = [[175, 115], [115, 55], [55, 115], [115, 175]]; // 1, i, -1, -i (cx, cy)
+          var labels = ["1", "i", "−1", "−i"];
+          var ring = document.createElementNS(NS, "circle");
+          ring.setAttribute("cx", 115); ring.setAttribute("cy", 115); ring.setAttribute("r", 60);
+          ring.setAttribute("fill", "none"); ring.setAttribute("stroke", line); ring.setAttribute("stroke-width", 2);
+          cycleSvg.appendChild(ring);
+          // curved arrows between stops
+          for (var k = 0; k < 4; k++) {
+            var a1 = -k * Math.PI / 2, a2 = -(k + 1) * Math.PI / 2 + 0.32;
+            var x1 = 115 + 60 * Math.cos(a1 - 0.32), y1 = 115 + 60 * Math.sin(a1 - 0.32);
+            var x2 = 115 + 60 * Math.cos(a2), y2 = 115 + 60 * Math.sin(a2);
+            var p = document.createElementNS(NS, "path");
+            p.setAttribute("d", "M" + x1 + "," + y1 + " A60,60 0 0 0 " + x2 + "," + y2);
+            p.setAttribute("fill", "none"); p.setAttribute("stroke", cssVar("--gold")); p.setAttribute("stroke-width", 2.2);
+            cycleSvg.appendChild(p);
+            var tipAng = a2;
+            var tx = 115 + 60 * Math.cos(tipAng), ty = 115 + 60 * Math.sin(tipAng);
+            var tvx = Math.sin(tipAng), tvy = -Math.cos(tipAng); // direction of CCW travel (screen)
+            var ah = document.createElementNS(NS, "path");
+            var s = 9;
+            ah.setAttribute("d", "M" + tx + "," + ty + " L" + (tx - tvx * s + Math.cos(tipAng) * s * .45) + "," + (ty - tvy * s + Math.sin(tipAng) * s * .45) +
+              " L" + (tx - tvx * s - Math.cos(tipAng) * s * .45) + "," + (ty - tvy * s - Math.sin(tipAng) * s * .45) + " z");
+            ah.setAttribute("fill", cssVar("--gold"));
+            cycleSvg.appendChild(ah);
+          }
+          var cap = document.createElementNS(NS, "text");
+          cap.setAttribute("x", 115); cap.setAttribute("y", 111); cap.setAttribute("text-anchor", "middle");
+          cap.setAttribute("font-size", 12.5); cap.setAttribute("fill", soft);
+          cap.textContent = "each arrow";
+          cycleSvg.appendChild(cap);
+          var cap2 = document.createElementNS(NS, "text");
+          cap2.setAttribute("x", 115); cap2.setAttribute("y", 128); cap2.setAttribute("text-anchor", "middle");
+          cap2.setAttribute("font-size", 12.5); cap2.setAttribute("fill", soft);
+          cap2.textContent = "is × i";
+          cycleSvg.appendChild(cap2);
+          pos.forEach(function (p, idx) {
+            var g = document.createElementNS(NS, "g");
+            var circ = document.createElementNS(NS, "circle");
+            circ.setAttribute("cx", p[0]); circ.setAttribute("cy", p[1]); circ.setAttribute("r", 21);
+            circ.setAttribute("fill", cssVar("--surface")); circ.setAttribute("stroke", line); circ.setAttribute("stroke-width", 2);
+            var t = document.createElementNS(NS, "text");
+            t.setAttribute("x", p[0]); t.setAttribute("y", p[1] + 6); t.setAttribute("text-anchor", "middle");
+            t.setAttribute("font-size", 17); t.setAttribute("font-weight", 700);
+            t.setAttribute("font-family", "'STIX Two Text', Georgia, serif");
+            t.setAttribute("fill", cssVar("--ink"));
+            t.textContent = labels[idx];
+            g.appendChild(circ); g.appendChild(t);
+            cycleSvg.appendChild(g);
+            cycNodes.push({ circ: circ, txt: t });
+          });
+        }
+        var powVals = ["1", "i", "−1", "−i"];
+        function renderPow() {
+          var n = powN, q = Math.floor(n / 4), r = n % 4;
+          cycNodes.forEach(function (node, idx) {
+            var on = idx === r;
+            node.circ.setAttribute("fill", on ? cssVar("--gold") : cssVar("--surface"));
+            node.circ.setAttribute("stroke", on ? cssVar("--gold") : cssVar("--line"));
+            node.txt.setAttribute("fill", on ? "#fff" : cssVar("--ink"));
+          });
+          var res = document.getElementById("pow-result");
+          var fact = n < 4
+            ? "That's " + n + " quarter-turn" + (n === 1 ? "" : "s") + " from the start — no full turns yet."
+            : n + " = 4 × " + q + " + " + r + ", so " + q + " full turn" + (q === 1 ? "" : "s") +
+              " land back at 1, and " + r + " quarter-turn" + (r === 1 ? "" : "s") + " remain" + (r === 1 ? "s" : "") + ".";
+          res.innerHTML =
+            "<p class='big'>i<sup>" + n + "</sup> = " + powVals[r] + "</p>" +
+            "<p>" + fact + "</p>" +
+            "<p>In symbols: <span class='math'>i</span><sup>" + n + "</sup> = (<span class='math'>i</span><sup>4</sup>)<sup>" + q + "</sup> × <span class='math'>i</span><sup>" + r + "</sup> = 1 × " + powVals[r] + " = <b>" + powVals[r] + "</b>.</p>";
+          var inp = document.getElementById("pow-input");
+          if (document.activeElement !== inp) inp.value = n;
+        }
+        buildCycle();
+        renderPow();
+        document.getElementById("pow-next").addEventListener("click", function () { powN = Math.min(99999, powN + 1); renderPow(); });
+        document.getElementById("pow-prev").addEventListener("click", function () { powN = Math.max(0, powN - 1); renderPow(); });
+        document.getElementById("pow-input").addEventListener("change", function (ev) {
+          var v = parseInt(ev.target.value, 10);
+          if (!isNaN(v)) powN = Math.max(0, Math.min(99999, v));
+          renderPow();
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pow]"), function (btn) {
+          btn.addEventListener("click", function () { powN = parseInt(btn.getAttribute("data-pow"), 10); renderPow(); });
+        });
+
+        /* ================= practice reveals ================= */
+        Array.prototype.forEach.call(document.querySelectorAll(".reveal-btn"), function (btn) {
+          btn.addEventListener("click", function () {
+            var target = document.getElementById(btn.getAttribute("data-target"));
+            var show = !target.classList.contains("show");
+            target.classList.toggle("show", show);
+            btn.textContent = show ? "Hide reasoning" : "Show reasoning";
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
